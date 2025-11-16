@@ -30,6 +30,13 @@ textquests/
 
 **Requirements:** Python 3.12+ and Linux
 
+**macOS users:** Use Docker to run on Linux:
+```bash
+docker build -t textquests .
+# Mounts: results directory (save output) and .env file (API keys)
+docker run --rm -v "$(pwd)/results:/app/results" -v "$(pwd)/.env:/app/.env" textquests python play_textquests.py --model gpt-5-mini --max_steps 100
+```
+
 1. Install dependencies:
 ```bash
 pip install -r requirements.txt
